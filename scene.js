@@ -117,6 +117,19 @@
     requestAnimationFrame(draw);
   }
 
+  // Geri tuşuyla ya da başka sekmeden dönünce tarayıcı videoları duraklatılmış bırakabilir: kaldığı yerden sürdür
+  function resume() {
+    if (document.hidden) return;
+    if (gl.isContextLost()) { location.reload(); return; }
+    [current, next].forEach(function (v) {
+      if (!v || !v.paused || v.ended) return;
+      var p = v.play();
+      if (p) p.catch(function () {});
+    });
+  }
+  addEventListener("pageshow", function (e) { if (e.persisted) resume(); });
+  document.addEventListener("visibilitychange", resume);
+
   var first = current.play();
   if (first) first.catch(function () {}); // otomatik oynatma engellenirse sabit kare kalır
   requestAnimationFrame(draw);
