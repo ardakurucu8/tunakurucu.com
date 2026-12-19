@@ -76,10 +76,8 @@
     if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
   });
 
-  // Fare üstündeyken veya klavyeyle odaklanınca durur (oklar dahil)
-  section.addEventListener("mouseenter", stop);
-  section.addEventListener("mouseleave", start);
-  section.addEventListener("focusin", stop);
+  // Yalnızca klavyeyle gezilirken durur; fare ya da dokunma akışı durdurmaz
+  section.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) stop(); });
   section.addEventListener("focusout", function (e) { if (!section.contains(e.relatedTarget)) start(); });
 
   // Yandaki karta tıklanırsa önce onu ortaya getirir; ortadakine tıklanırsa asıl kartı açar
