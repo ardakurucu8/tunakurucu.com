@@ -65,13 +65,16 @@
   // Videolar arası geçiş süresi (saniye). Videoların ilk ve son ~1,3 sn'si sabit duruş,
   // geçiş hep bu sabit kısma denk gelir; 1 sn'nin üstüne çıkarmayın.
   var FADE = 0.3;
-  // El sallamadan önce kaç bekleme döngüsü oynasın (ana sayfada her biri 7 sn, mesaj sayfasında 6 sn)
+  // El sallamadan önce kaç bekleme döngüsü oynasın (ana sayfada her biri 7 sn, mesaj sayfasında yaklaşık 4,6 sn)
   var MIN = 1, MAX = 2;
   function pick() { return MIN + Math.floor(Math.random() * (MAX - MIN + 1)); }
   var left = pick();
 
   // data-start="wave" verilen sahne el sallayarak açılır (mesaj sayfası)
   var current = canvas.getAttribute("data-start") === "wave" ? wave : idle;
+  // data-speed="1.3" verilen sahnede videolar %30 hızlı oynar (mesaj sayfası)
+  var speed = parseFloat(canvas.getAttribute("data-speed")) || 1;
+  [idle, idle2, wave].forEach(function (v) { v.defaultPlaybackRate = v.playbackRate = speed; });
   var next = null;      // geçiş sırasında gelen video
   var fadeStart = 0;
 
@@ -83,7 +86,7 @@
 
   function draw(now) {
     // Bitmeye FADE kala sıradakini başlat, ikisi kısa süre üst üste biner
-    if (!next && current.duration - current.currentTime <= FADE) {
+    if (!next && current.duration - current.currentTime <= FADE * speed) {
       next = choose();
       fadeStart = 0;
       next.currentTime = 0;
