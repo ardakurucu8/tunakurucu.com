@@ -237,7 +237,7 @@ details[open] summary::after { transform: rotate(45deg); }
 .hl-track:not(.is-live) { display: flex; gap: 16px; height: auto; overflow-x: auto; padding: 0 24px; }
 .hl-track:not(.is-live) .hl-card { position: static; flex: none; transform: none; }
 
-/* Kartlardaki fotoğraflar: başlığın altında, yalnızca kart açıkken görünür; iki fotoğraf yan yana, quad: ikişerli iki sıra, stack: alt alta */
+/* Kartlardaki fotoğraflar: başlığın altında, yalnızca kart açıkken görünür; iki fotoğraf yan yana, quad: ikişerli iki sıra, stack: alt alta, poster: iki dikey + altta geniş, phone: solda telefon ekranı */
 .shots { display: none; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 12px 0 14px; max-width: 520px; }
 details[open] .shots { display: grid; }
 .shots img { display: block; width: 100%; height: 170px; object-fit: cover; border-radius: 12px; background: var(--card); }
@@ -245,6 +245,12 @@ details[open] .shots { display: grid; }
 .shots.cover img { height: auto; aspect-ratio: 3 / 2; max-width: 280px; }
 .shots.quad { grid-template-columns: 1fr 1fr; }
 .shots.stack { grid-template-columns: 1fr; max-width: 340px; }
+.shots .fit { height: auto; } /* görsel kesilmeden, kendi oranında */
+.shots .tall { height: 100%; }
+.shots .full { grid-column: 1 / -1; }
+.shots.poster { grid-template-columns: 1fr 1fr; max-width: 340px; }
+.shots.phone { grid-template-columns: 46fr 75fr; max-width: 420px; }
+.shots.phone .tall { grid-row: 1 / 3; }
 .shots .keep-right { object-position: 100% 10%; } /* Tuna sağda; dar kutuda yüzü kesilmesin */
 
 /* Work: PickupCard öne çıkar, diğerleri sade satırlar */
@@ -252,6 +258,7 @@ details[open] .shots { display: grid; }
 .work-list .lead-card { grid-column: 1 / -1; margin-bottom: 20px; }
 .lead-card summary { padding: 28px 60px 28px 28px; }
 .lead-card .title { font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -0.02em; }
+.lead-card .shots { margin-right: -32px; }
 .lead-card .more { padding: 0 28px 28px; max-width: 62ch; }
 .work-list details:not(.lead-card) {
   background: none;
