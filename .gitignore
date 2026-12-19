@@ -1,0 +1,7 @@
+# Sitede kullanılmayan veya özel dosyalar (public repoya gitmesin)
+foto/
+kaynak/
+.claude/
+.DS_Store
+# Hediye ve e-posta notları içeriyor
+README.md

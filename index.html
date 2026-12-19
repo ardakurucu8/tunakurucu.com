@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Tuna Kurucu · Software Engineer</title>
+  <meta name="description" content="Tuna Kurucu is a software engineer and builder based in Charlotte, North Carolina.">
+  <meta property="og:title" content="Tuna Kurucu">
+  <meta property="og:description" content="Software engineer and builder based in Charlotte, North Carolina.">
+  <meta property="og:url" content="https://tunakurucu.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tunakurucu.com/video/poster.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1c1e'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23e6d395'%3ETK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top wrap">
+    <a class="name" href="#">Tuna Kurucu</a>
+    <nav>
+      <a href="#work">Work</a><a href="#hackathons">Hackathons</a>
+      <a href="#research">Research</a>
+      <a href="#about">About me</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.800-7 12-7 12z"/><circle cx="12" cy="10" r="2.500"/></svg>Charlotte, USA</p>
+        <h1>I design it.<br>I code it.<br>I ship it.</h1>
+        <p class="lead">Software engineer at <span class="nowrap">Bank of America</span>.<br>Building a vertical AI company.</p>
+        <p class="actions">
+          <a class="button" href="hello.html">Say Hello!</a>
+          <a class="ghost" href="https://github.com/tunakurucu" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="ghost" href="https://www.linkedin.com/in/tunakurucu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+      </div>
+      <!-- Karakter sahnesi: video/ klasörü. Hareket mantığı scene.js içinde. -->
+      <div class="scene" role="img" aria-label="Clay character of Tuna Kurucu sitting on a tree branch">
+        <img src="video/poster.png" alt="">
+        <canvas id="stage" width="1112" height="964"></canvas>
+        <a class="bubble" id="bubble" href="#contact" aria-hidden="true" tabindex="-1"></a>
+        <video id="idle" src="video/idle.mp4" muted playsinline preload="auto"></video>
+        <video id="idle2" src="video/idle.mp4" muted playsinline preload="auto"></video>
+        <video id="wave" src="video/wave.mp4" muted playsinline preload="auto"></video>
+      </div>
+    </section>
+
+    <!-- Öne çıkanlar: kartlar 5 saniyede bir sağdan sola kayar (highlights.js) -->
+    <section class="highlights" aria-label="Highlights">
+      <div class="hl-track" id="hl-track">
+        <a class="hl-card has-photo" href="#pickupcard" data-i="0">
+          <span class="hl-media"><img src="img/projects/pickupcard.jpg" alt="PickupCard cover: turn your pickup squad into player cards" width="720" height="480"></span>
+          <span class="hl-text"><span class="hl-title">PickupCard</span><span class="hl-hook">App Store in under a month</span></span>
+        </a>
+        <a class="hl-card has-photo" href="#last-touch" data-i="1">
+          <span class="hl-media"><img src="img/hackathons/lasttouch-2.jpg" alt="" width="720" height="480"></span>
+          <span class="hl-text"><span class="hl-title">Last Touch</span><span class="hl-hook">2nd place at NYC&#39;s first VC hackathon</span></span>
+        </a>
+        <a class="hl-card has-photo" href="#wave-startup" data-i="2">
+          <span class="hl-media"><img src="img/projects/wave.jpg" alt="WAVE logo" width="720" height="480"></span>
+          <span class="hl-text"><span class="hl-title">WAVE</span><span class="hl-hook">Event discovery for college students</span></span>
+        </a>
+        <a class="hl-card has-photo" href="#sleepsense" data-i="3">
+          <span class="hl-media"><img src="img/hackathons/sleepsense-1.jpg" alt="" width="720" height="480"></span>
+          <span class="hl-text"><span class="hl-title">SleepSense</span><span class="hl-hook">Built in 36 hours at Stanford TreeHacks</span></span>
+        </a>
+        <a class="hl-card has-photo" href="#checkseal" data-i="4">
+          <span class="hl-media"><img src="img/projects/checkseal.jpg" alt="Checkseal cover showing a stale test result" width="720" height="480"></span>
+          <span class="hl-text"><span class="hl-title">Checkseal</span><span class="hl-hook">Your tests passed. Then the code changed.</span></span>
+        </a>
+        <a class="hl-card has-photo" href="#projectconnect" data-i="5">
+          <span class="hl-media"><img src="img/hackathons/codeathon-1.jpg" alt="" width="720" height="480"></span>
+          <span class="hl-text"><span class="hl-title">ProjectConnectTSU</span><span class="hl-hook">2nd nationally at the Bank of America Code-A-Thon</span></span>
+        </a>
+        <a class="hl-card has-photo" href="#jp-pro" data-i="6">
+          <span class="hl-media"><img src="img/projects/jp-pro.jpg" alt="JP Pro Services logo" width="720" height="480"></span>
+          <span class="hl-text"><span class="hl-title">JP Pro Services</span><span class="hl-hook">A real site for a real business</span></span>
+        </a>
+        <a class="hl-card has-photo" href="#peoples-power" data-i="7">
+          <span class="hl-media"><img src="img/hackathons/peoplespower-1.jpg" alt="" width="720" height="480"></span>
+          <span class="hl-text"><span class="hl-title">People's Power</span><span class="hl-hook">Top 5 at a national HBCU hackathon</span></span>
+        </a>
+        <a class="hl-card has-photo" href="#landing-lab" data-i="8">
+          <span class="hl-media"><img src="img/projects/landing-lab.jpg" alt="Startup Landing Lab cover" width="720" height="480"></span>
+          <span class="hl-text"><span class="hl-title">Startup Landing Lab</span><span class="hl-hook">116 checks for better landing pages</span></span>
+        </a>
+        <a class="hl-card has-photo" href="#crownhacks" data-i="9">
+          <span class="hl-media"><img src="img/hackathons/crownhacks-1.jpg" alt="" width="720" height="480"></span>
+          <span class="hl-text"><span class="hl-title">CrownHacks</span><span class="hl-hook">Judge at UNC Charlotte</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Work</h2>
+      <div class="work-list">
+        <details id="pickupcard" name="work" class="lead-card">
+          <summary><span class="title">PickupCard</span><span class="hook">Pickup games with community-rated player cards</span></summary>
+          <div class="more">
+            <p>I co-founded it. Organizers and venues run and fill pickup matches, while players build persistent, community-rated player cards.</p>
+            <p>Native mobile apps and backend APIs, launched on the App Store in under a month. 124 downloads and 50 weekly active users in the first month.</p>
+            <p class="links"><a class="button small" href="https://pickupcard.app/" target="_blank" rel="noopener noreferrer">Visit PickupCard</a></p>
+          </div>
+        </details>
+        <details id="wave-startup" name="work">
+          <summary><span class="title">WAVE</span><span class="hook">Event discovery for college students</span></summary>
+          <div class="more">
+            <p>I co-founded it and was CMO from 2024 to 2025. I led the frontend, product experience and growth: 50+ pages rebuilt in Tailwind CSS and 15+ mobile screens designed.</p>
+            <p>I built a five-person marketing team that reached 85,000+ views, and led the pitch that won $5,000 in non-dilutive funding through HBCU Startup Scholars.</p>
+            <p class="links"><a class="ghost small" href="https://www.instagram.com/wavebuzzz/p/DKLd-YfN2px/" target="_blank" rel="noopener noreferrer">See on Instagram</a></p>
+          </div>
+        </details>
+        <details id="checkseal" name="work">
+          <summary><span class="title">Checkseal</span><span class="hook">Your tests passed. Then the code changed.</span></summary>
+          <div class="more">
+            <p>A small open-source command-line tool, written in Python, that tells you whether a passing test still applies after an edit.</p>
+            <p class="links"><a class="ghost small" href="https://github.com/tunakurucu/checkseal" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+          </div>
+        </details>
+        <details id="landing-lab" name="work">
+          <summary><span class="title">Startup Landing Lab</span><span class="hook">116 checks for better landing pages</span></summary>
+          <div class="more">
+            <p>A field guide to startup landing pages: dated research, a design skill and three original experiments.</p>
+            <p class="links"><a class="button small" href="https://tunakurucu.github.io/startup-landing-lab/" target="_blank" rel="noopener noreferrer">Explore the guide</a></p>
+          </div>
+        </details>
+        <details id="jp-pro" name="work">
+          <summary><span class="title">JP Pro Services</span><span class="hook">A real site for a real business</span></summary>
+          <div class="more">
+            <p>A production Next.js website I designed and built for a service business.</p>
+            <p class="links">
+              <a class="button small" href="https://jpproservicesllc.com/" target="_blank" rel="noopener noreferrer">Visit the site</a>
+              <a class="ghost small" href="https://github.com/JPProServices/jp-pro-services-llc-site" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+            </p>
+          </div>
+        </details>
+        <details id="ai-news" name="work">
+          <summary><span class="title">AI News</span><span class="hook">Turkish news, grouped into stories</span></summary>
+          <div class="more">
+            <p>A news pipeline started by Korhan Onat Ors. I work on API integrations, the AI story layer, reliability, testing and the website redesign.</p>
+            <p class="links"><a class="ghost small" href="https://github.com/tunakurucu/ai-news-system" target="_blank" rel="noopener noreferrer">View on GitHub</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="hackathons">
+      <h2>Hackathons</h2>
+      <div class="work-list">
+        <details id="last-touch" name="hack">
+          <summary><span class="title">Last Touch</span><span class="hook">2nd place at NYC's first VC hackathon</span></summary>
+          <div class="more">
+            <div class="shots">
+              <img src="img/hackathons/lasttouch-2.jpg" alt="Tuna presenting Last Touch on stage at Deal Flow" width="720" height="479" loading="lazy">
+              <img src="img/hackathons/lasttouch-1.jpg" alt="Deal Flow participants on stage in New York" width="720" height="720" loading="lazy">
+            </div>
+            <p>Built with my team at Deal Flow after talking with investors. Each person at a VC firm gets an agent that tracks every founder conversation across channels and checks with teammates' agents to decide who takes the next step.</p>
+          </div>
+        </details>
+        <details id="sleepsense" name="hack">
+          <summary><span class="title">SleepSense</span><span class="hook">Stanford TreeHacks 2026: a wearable that catches jaw clenching</span></summary>
+          <div class="more">
+            <div class="shots">
+              <img src="img/hackathons/sleepsense-1.jpg" alt="The SleepSense team at Stanford TreeHacks" width="720" height="540" loading="lazy">
+              <img src="img/hackathons/sleepsense-2.jpg" alt="TreeHacks opening ceremony" width="404" height="720" loading="lazy">
+            </div>
+            <p>Built by our team at Stanford TreeHacks 2026: an EMG-based wearable and web platform. I worked on the frontend and helped shape the product and business direction.</p>
+            <p class="links"><a class="button small" href="https://devpost.com/software/sleepsense-h52ma3" target="_blank" rel="noopener noreferrer">See on Devpost</a></p>
+          </div>
+        </details>
+        <details id="peoples-power" name="hack">
+          <summary><span class="title">People's Power</span><span class="hook">Top 5 at a national HBCU hackathon</span></summary>
+          <div class="more">
+            <div class="shots">
+              <img src="img/hackathons/peoplespower-1.jpg" alt="Tennessee State University team at the BE Smart Hackathon" width="720" height="405" loading="lazy">
+            </div>
+            <p>An AI civic-engagement app that helps young adults explore local issues, candidate records, community events and voting resources. Co-built and pitched at the BE Smart Hackathon 2025.</p>
+            <p class="links">
+              <a class="button small" href="https://tnstatenewsroom.com/tsu-computer-science-students-shine-at-national-hackathon-with-peoples-power-app/" target="_blank" rel="noopener noreferrer">Read the story</a>
+              <a class="ghost small" href="https://github.com/tunakurucu/website-record" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+            </p>
+          </div>
+        </details>
+        <details id="projectconnect" name="hack">
+          <summary><span class="title">ProjectConnectTSU</span><span class="hook">2nd nationally at the Bank of America Code-A-Thon</span></summary>
+          <div class="more">
+            <div class="shots">
+              <img src="img/hackathons/codeathon-1.jpg" alt="Team SET receiving the 1st runner-up award at Bank of America" width="720" height="539" loading="lazy">
+              <img src="img/hackathons/codeathon-2.jpg" alt="Tuna with teammates at Bank of America headquarters" width="539" height="720" loading="lazy">
+            </div>
+            <p>A platform that brings students and faculty together on research projects. We qualified for the national finals and presented it to senior leaders at Bank of America headquarters in Charlotte, placing second overall.</p>
+          </div>
+        </details>
+        <details id="circuit" name="hack">
+          <summary><span class="title">Circuit</span><span class="hook">A personal agent for SF Tech Week</span></summary>
+          <div class="more">
+            <p>Built at the Build Personal Agents Hack in October 2026: an agent that adapts my SF Tech Week plans as goals, invitations and schedules change.</p>
+          </div>
+        </details>
+        <details id="crownhacks" name="hack">
+          <summary><span class="title">CrownHacks</span><span class="hook">Judge at UNC Charlotte</span></summary>
+          <div class="more">
+            <div class="shots">
+              <img src="img/hackathons/crownhacks-1.jpg" alt="Tuna judging a team at CrownHacks" width="720" height="480" loading="lazy">
+              <img src="img/hackathons/crownhacks-2.jpg" alt="Tuna with a team and their project at CrownHacks" width="720" height="404" loading="lazy">
+            </div>
+            <p>Judged student teams at CrownHacks. My favorite part was seeing teams who really understood the problems they were solving.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <details class="feature">
+        <summary><span class="title">Finding polluted groundwater from space</span><span class="hook">First-author study with satellite imagery and deep learning</span></summary>
+        <div class="more">
+          <p>Using Sentinel-2 imagery to estimate groundwater contamination patterns through vegetation signals, with Ali Sekmen and Erdem Erdemir.</p>
+          <p>The first version was presented in Konya, Türkiye, in May 2026 and published in the <a href="https://isasc26.selcuk.edu.tr/ozet_kitap.pdf" target="_blank" rel="noopener noreferrer">ISASC 2026 proceedings</a>. An extended version has been submitted to the <em>Selçuk Journal of Agriculture and Food Sciences</em>.</p>
+          <p class="links"><a class="ghost small" href="https://github.com/tunakurucu/sentinel2-groundwater-contamination" target="_blank" rel="noopener noreferrer">Read about the study</a></p>
+        </div>
+      </details>
+    </section>
+
+    <section id="about">
+      <h2>About me</h2>
+      <ol class="route">
+        <li>
+          <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <p class="place">İzmir, Türkiye</p>
+          <h3>2nd in my year</h3>
+          <p>Born and raised here. Işıkkent Eğitim Kampüsü, class of 2022. Ranked second in the entire graduating year.</p>
+        </li>
+        <li>
+          <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <p class="place">Nashville, USA</p>
+          <h3>4.0 GPA</h3>
+          <p>Tennessee State University, Computer Science, class of 2026. President's List all eight semesters. 2nd in the national Bank of America Code-A-Thon. Led a 15-person student IT team.</p>
+        </li>
+        <li>
+          <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <p class="place">Charlotte, USA</p>
+          <h3>Bank of America</h3>
+          <p>Software engineer since 2026. Built an AI agent now used across all Move Money apps. 2nd place in the Intern Innovation Challenge as a 2025 intern.</p>
+        </li>
+      </ol>
+      <details class="extra">
+        <summary><span class="title">The part between the dots</span><span class="hook">Basketball, internships and more</span></summary>
+        <div class="more">
+          <p>I moved to the U.S. by myself at 17, with the goal of playing college basketball. When that path changed, I put the same competitiveness into computer science and building products.</p>
+          <p>At Tennessee State I took a Data Science concentration and a Mathematics minor, and graduated in 2026.</p>
+          <p>Before Bank of America, I interned in data analytics at Norm Digital in Türkiye, working on process mining and automation proposals.</p>
+          <p>These days I also give back to the builder community, most recently as a judge at CrownHacks at UNC Charlotte.</p>
+        </div>
+      </details>
+      <p class="skills"><strong>Tools I work with:</strong> Python, TypeScript, JavaScript, Swift, Java, React, Next.js, Vue, Flask, FastAPI and SQL.</p>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Got something in mind?</h2>
+      <p class="lead">Tell me about it. I read every message myself and reply by email.</p>
+      <a class="button mail" href="hello.html">Say Hello!</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Tuna Kurucu</span>
+    <span class="footer-links">
+      <a href="https://github.com/tunakurucu" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/tunakurucu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="scene.js"></script>
+  <script src="highlights.js"></script>
+</body>
+</html>

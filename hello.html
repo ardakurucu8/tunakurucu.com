@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://api.web3forms.com; base-uri 'none'; form-action https://api.web3forms.com; object-src 'none'">
+  <title>Say hello · Tuna Kurucu</title>
+  <meta name="description" content="Send Tuna Kurucu a message: projects, collaborations, questions or just a hello.">
+  <meta property="og:title" content="Say hello to Tuna Kurucu">
+  <meta property="og:description" content="Projects, collaborations, questions or just a hello.">
+  <meta property="og:url" content="https://tunakurucu.com/hello.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://tunakurucu.com/video/poster.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1c1e'/%3E%3Ctext x='16' y='21' font-family='sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23e6d395'%3ETK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top wrap">
+    <a class="name" href="/">Tuna Kurucu</a>
+    <nav>
+      <a href="/#work">Work</a><a href="/#hackathons">Hackathons</a>
+      <a href="/#research">Research</a>
+      <a href="/#about">About me</a>
+      <a href="/hello.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hello">
+      <div class="hello-intro">
+        <h1>Ask me anything.</h1>
+        <p class="lead">A project you're planning, or just a question about something I built. No message is too small. I read every one myself.</p>
+        <!-- Karakter: video/hello-*.mp4. Hareket mantığı scene.js içinde. -->
+        <div class="scene hello-scene" role="img" aria-label="Clay character of Tuna Kurucu waving hello">
+          <img src="video/hello-poster.png" alt="">
+          <canvas id="stage" width="720" height="960" data-start="wave"></canvas>
+          <video id="idle" src="video/hello-idle.mp4" muted playsinline preload="auto"></video>
+          <video id="idle2" src="video/hello-idle.mp4" muted playsinline preload="auto"></video>
+          <video id="wave" src="video/hello-wave.mp4" muted playsinline preload="auto"></video>
+        </div>
+      </div>
+
+      <div class="hello-card">
+        <!-- Web3Forms erişim anahtarı: README'deki "İletişim formu" bölümüne bakın -->
+        <form id="hello-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="subject" value="New message from tunakurucu.com">
+          <input type="hidden" name="from_name" value="tunakurucu.com">
+          <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+            <p class="error" id="f-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="name@example.com">
+            <p class="error" id="f-email-error"></p>
+          </div>
+          <div class="field">
+            <label for="f-message">Your message</label>
+            <textarea id="f-message" name="message" rows="6" required maxlength="5000"></textarea>
+            <p class="error" id="f-message-error"></p>
+          </div>
+
+          <button class="button send" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="direct">Prefer email? Write to me directly at <a href="mailto:info@tunakurucu.com">info@tunakurucu.com</a></p>
+        </form>
+
+        <div class="sent" id="sent" hidden tabindex="-1">
+          <p class="sent-mark" aria-hidden="true">✓</p>
+          <h2 id="sent-title">Thanks, your message is on its way.</h2>
+          <p class="lead">I'll get back to you by email soon.</p>
+          <p class="actions"><a class="ghost" href="/">Back to the site</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Tuna Kurucu</span>
+    <span class="footer-links">
+      <a href="https://github.com/tunakurucu" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/tunakurucu/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </span>
+  </footer>
+  <script src="scene.js"></script>
+  <script src="hello.js"></script>
+</body>
+</html>
