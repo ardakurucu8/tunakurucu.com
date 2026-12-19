@@ -11,13 +11,14 @@
   update();
 })();
 
-// Karakter: bekleme döngüsü, arada rastgele el sallama. Ana sayfada ve mesaj sayfasında kullanılır.
+// Karakter: bekleme döngüsü, arada el sallama ve (ana sayfada) laptopta yazma. Ana sayfada ve mesaj sayfasında kullanılır.
 // Videolar iki katlıdır: üst yarı renk, alt yarı saydamlık. Canvas ikisini birleştirir.
 (function () {
   var canvas = document.getElementById("stage");
   var idle = document.getElementById("idle");
   var wave = document.getElementById("wave");
   var idle2 = document.getElementById("idle2"); // ayak sallama kendi üstüne geçiş yapabilsin diye
+  var laptop = document.getElementById("laptop"); // yalnızca ana sayfada var
   if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var gl = canvas.getContext("webgl", { premultipliedAlpha: true });
   if (!gl) return; // sabit görsel kalır
@@ -65,7 +66,7 @@
   // Videolar arası geçiş süresi (saniye). Videoların ilk ve son ~1,3 sn'si sabit duruş,
   // geçiş hep bu sabit kısma denk gelir; 1 sn'nin üstüne çıkarmayın.
   var FADE = 0.3;
-  // El sallamadan önce kaç bekleme döngüsü oynasın (ana sayfada her biri 7 sn, mesaj sayfasında yaklaşık 4,6 sn)
+  // El sallama ya da laptoptan önce kaç bekleme döngüsü oynasın (ana sayfada her biri 7 sn, mesaj sayfasında yaklaşık 4,6 sn)
   var MIN = 1, MAX = 2;
   function pick() { return MIN + Math.floor(Math.random() * (MAX - MIN + 1)); }
   var left = pick();
@@ -74,14 +75,20 @@
   var current = canvas.getAttribute("data-start") === "wave" ? wave : idle;
   // data-speed="1.3" verilen sahnede videolar %30 hızlı oynar (mesaj sayfası)
   var speed = parseFloat(canvas.getAttribute("data-speed")) || 1;
-  [idle, idle2, wave].forEach(function (v) { v.defaultPlaybackRate = v.playbackRate = speed; });
+  [idle, idle2, wave, laptop].forEach(function (v) { if (v) v.defaultPlaybackRate = v.playbackRate = speed; });
   var next = null;      // geçiş sırasında gelen video
   var fadeStart = 0;
 
+  // Laptop videosu büyük: sayfa açılışını bekletmesin diye ilk hareketten sonra indirilir.
+  // El sallama ve laptop sırayla gelir; laptop henüz inmediyse yerine el sallanır.
+  var last = current;
   function choose() {
-    if (current === wave) { left = pick(); return idle; }
-    if (--left > 0 || wave.error) return current === idle ? idle2 : idle;
-    return wave;
+    if (laptop && laptop.preload === "none") { laptop.preload = "auto"; laptop.load(); }
+    if (current === wave || current === laptop) { left = pick(); return idle; }
+    if (--left > 0) return current === idle ? idle2 : idle;
+    if (laptop && last === wave && laptop.readyState >= 4) return last = laptop;
+    if (!wave.error) return last = wave;
+    return current === idle ? idle2 : idle;
   }
 
   function draw(now) {
