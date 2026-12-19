@@ -237,10 +237,12 @@ details[open] summary::after { transform: rotate(45deg); }
 .hl-track:not(.is-live) { display: flex; gap: 16px; height: auto; overflow-x: auto; padding: 0 24px; }
 .hl-track:not(.is-live) .hl-card { position: static; flex: none; transform: none; }
 
-/* Hackathon kartlarındaki fotoğraflar: en fazla iki, yan yana */
-.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 2px 0 14px; max-width: 520px; }
+/* Kartlardaki fotoğraflar: başlığın altında, yalnızca kart açıkken görünür; en fazla iki, yan yana */
+.shots { display: none; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 12px 0 14px; max-width: 520px; }
+details[open] .shots { display: grid; }
 .shots img { display: block; width: 100%; height: 170px; object-fit: cover; border-radius: 12px; background: var(--card); }
 .shots img:only-child { max-width: 340px; }
+.shots.cover img { height: auto; aspect-ratio: 3 / 2; max-width: 280px; }
 .shots .keep-right { object-position: 100% 10%; } /* Tuna sağda; dar kutuda yüzü kesilmesin */
 
 /* Work: PickupCard öne çıkar, diğerleri sade satırlar */
@@ -258,6 +260,7 @@ details[open] summary::after { transform: rotate(45deg); }
 .work-list details:not(.lead-card):hover, .work-list details:not(.lead-card)[open] { border-top-color: var(--accent); }
 .work-list details:not(.lead-card) summary { padding: 18px 40px 18px 0; }
 .work-list details:not(.lead-card) summary::after { top: 16px; right: 0; }
+.work-list details:not(.lead-card) .shots { margin-right: -40px; } /* artı işaretine ayrılan boşluğu da kullan */
 .work-list details:not(.lead-card) .more { padding: 0 0 22px; }
 .feature .title { font-size: clamp(1.4rem, 3.5vw, 1.9rem); }
 
