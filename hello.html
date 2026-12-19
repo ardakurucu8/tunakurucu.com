@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://api.web3forms.com; base-uri 'none'; form-action https://api.web3forms.com; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://api.web3forms.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Say hello · Tuna Kurucu</title>
   <meta name="description" content="Send Tuna Kurucu a message: projects, collaborations, questions or just a hello.">
   <meta property="og:title" content="Say hello to Tuna Kurucu">
@@ -42,12 +42,13 @@
       </div>
 
       <div class="hello-card">
-        <!-- Web3Forms erişim anahtarı: README'deki "İletişim formu" bölümüne bakın -->
-        <form id="hello-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <input type="hidden" name="access_key" value="f6513498-8f66-478a-96ae-50c9bb387d83">
-          <input type="hidden" name="subject" value="New message from tunakurucu.com">
-          <input type="hidden" name="from_name" value="tunakurucu.com">
-          <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <!-- Gönderim adresi, anahtar ve e-posta bilerek burada değil: sayfayı tarayan botlar bulamasın diye hello.js içinde -->
+        <form id="hello-form" method="POST" novalidate>
+          <!-- Bot tuzakları: ziyaretçi görmez, dolduran bottur -->
+          <div class="trap" aria-hidden="true">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+            <label>Leave this empty <input type="text" name="homepage" tabindex="-1" autocomplete="off"></label>
+          </div>
 
           <div class="field">
             <label for="f-name">Your name</label>
@@ -67,7 +68,8 @@
 
           <button class="button send" type="submit">Send message</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          <p class="direct">Prefer email? Write to me directly at <a href="mailto:info@tunakurucu.com">info@tunakurucu.com</a></p>
+          <p class="direct" id="direct" hidden>Prefer email? Write to me directly at <a id="direct-mail"></a></p>
+          <noscript><p class="direct">This form needs JavaScript. You can also write to info [at] tunakurucu [dot] com.</p></noscript>
         </form>
 
         <div class="sent" id="sent" hidden tabindex="-1">
@@ -88,6 +90,6 @@
     </span>
   </footer>
   <script src="scene.js?v=58c25dc3"></script>
-  <script src="hello.js?v=c59554b3"></script>
+  <script src="hello.js?v=ffd64715"></script>
 </body>
 </html>
